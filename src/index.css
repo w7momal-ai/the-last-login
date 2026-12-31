@@ -1,0 +1,427 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #71707b;
+  --bg-deep: #5d5c66;
+  --bg-floor: #4c4c53;
+  --teal: #8cb1b4;
+  --teal-dark: #6f9497;
+  --teal-light: #b6d1d3;
+  --charcoal: #404048;
+  --charcoal-dark: #23222f;
+  --surface-light: #e8e8e8;
+  --border-light: #d9dbdc;
+  --star-gold: #efd574;
+  --star-amber: #d4aa39;
+  --bubble-blue: #183bb5;
+  --danger-soft: #d97777;
+  --ok-soft: #7cc6a4;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #5b5a64;
+  color: #ffffff;
+  font-family: 'Jost', sans-serif;
+}
+
+.font-display {
+  font-family: 'Jost', sans-serif;
+}
+
+.font-dialogue {
+  font-family: 'Quicksand', sans-serif;
+}
+
+.font-comic {
+  font-family: 'Fredoka', sans-serif;
+}
+
+/* Layered 3D-style pill answer button matching Challenge 1 & 2 references */
+.game-answer-btn {
+  position: relative;
+  border-radius: 9999px;
+  background: #404048;
+  border: 2px solid #26262e;
+  padding: 4px 4px 12px 4px;
+  box-shadow: 0 7px 0 rgba(35, 34, 47, 0.35), 0 10px 18px rgba(0, 0, 0, 0.2);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.game-answer-btn-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 62px;
+  border-radius: 9999px;
+  background: #e8e8e8;
+  padding: 6px;
+  border: 1.5px solid #cfd1d3;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.game-answer-btn-core {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 9999px;
+  background: #8cb1b4;
+  color: #ffffff;
+  padding: 10px 16px;
+  text-align: left;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  line-height: 1.25;
+  text-shadow: 0 1px 1px rgba(35, 34, 47, 0.25);
+  transition: background-color 160ms ease, filter 160ms ease;
+}
+
+.game-answer-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 0 rgba(35, 34, 47, 0.32), 0 14px 22px rgba(0, 0, 0, 0.22);
+}
+
+.game-answer-btn:hover:not(:disabled) .game-answer-btn-core {
+  background: #98bcc0;
+}
+
+.game-answer-btn:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 rgba(35, 34, 47, 0.4), 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.game-answer-btn:disabled {
+  cursor: default;
+}
+
+.game-answer-btn.is-correct .game-answer-btn-core {
+  background: #6da88d;
+}
+
+.game-answer-btn.is-wrong .game-answer-btn-core {
+  background: #b96e72;
+}
+
+/* Primary flat rounded turquoise CTA button (TAP TO START, Continue >, LEVEL 2, Play Again) */
+.game-primary-btn {
+  border-radius: 18px;
+  background: #8cb1b4;
+  border: 2px solid #b6d1d3;
+  color: #ffffff;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  box-shadow: 0 6px 0 #5f7d80, 0 12px 24px rgba(35, 34, 47, 0.28);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, box-shadow 150ms ease;
+  cursor: pointer;
+}
+
+.game-primary-btn:hover {
+  background: #98bcc0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #5f7d80, 0 16px 28px rgba(35, 34, 47, 0.32);
+}
+
+.game-primary-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #5f7d80, 0 6px 12px rgba(35, 34, 47, 0.25);
+}
+
+/* Stepped notched corner panel matching Level Completed, Challenge 2 & 3 dialogue */
+.notched-card-wrap {
+  filter: drop-shadow(0 8px 16px rgba(35, 34, 47, 0.28));
+}
+
+.notched-outer {
+  clip-path: polygon(
+    18px 0%, calc(100% - 18px) 0%,
+    calc(100% - 18px) 8px, calc(100% - 8px) 8px,
+    calc(100% - 8px) 18px, 100% 18px,
+    100% calc(100% - 18px), calc(100% - 8px) calc(100% - 18px),
+    calc(100% - 8px) calc(100% - 8px), calc(100% - 18px) calc(100% - 8px),
+    calc(100% - 18px) 100%, 18px 100%,
+    18px calc(100% - 8px), 8px calc(100% - 8px),
+    8px calc(100% - 18px), 0% calc(100% - 18px),
+    0% 18px, 8px 18px,
+    8px 8px, 18px 8px
+  );
+}
+
+.notched-sm {
+  clip-path: polygon(
+    12px 0%, calc(100% - 12px) 0%,
+    calc(100% - 12px) 5px, calc(100% - 5px) 5px,
+    calc(100% - 5px) 12px, 100% 12px,
+    100% calc(100% - 12px), calc(100% - 5px) calc(100% - 12px),
+    calc(100% - 5px) calc(100% - 5px), calc(100% - 12px) calc(100% - 5px),
+    calc(100% - 12px) 100%, 12px 100%,
+    12px calc(100% - 5px), 5px calc(100% - 5px),
+    5px calc(100% - 12px), 0% calc(100% - 12px),
+    0% 12px, 5px 12px,
+    5px 5px, 12px 5px
+  );
+}
+
+/* Animations */
+@keyframes floatRobot {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1.2deg);
+  }
+}
+
+@keyframes floatShadow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.96;
+  }
+  50% {
+    transform: translateY(-5px) scale(1.02);
+    opacity: 1;
+  }
+}
+
+@keyframes breatheEyes {
+  0%, 44%, 48%, 100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes boyIdle {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-3px) scaleY(1.015);
+  }
+}
+
+@keyframes boyWalkIn {
+  0% {
+    transform: translateY(48px) scale(0.92);
+    opacity: 0;
+  }
+  30% {
+    transform: translateY(24px) scale(0.97) rotate(-2deg);
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(10px) scale(1.01) rotate(2deg);
+  }
+  80% {
+    transform: translateY(-2px) scale(1.01) rotate(-1deg);
+  }
+  100% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes boyPop {
+  0% {
+    transform: scale(0.86) translateY(12px);
+    opacity: 0.4;
+  }
+  65% {
+    transform: scale(1.05) translateY(-4px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes screenEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes starPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-25deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.2) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes scoreFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.1);
+  }
+  85% {
+    opacity: 1;
+    transform: translate(-50%, -26px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -40px) scale(0.95);
+  }
+}
+
+@keyframes shadowPulseEyes {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.36;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes waveArm {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes robotShake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-6px) rotate(-5deg); }
+  40% { transform: translateX(6px) rotate(5deg); }
+  60% { transform: translateX(-4px) rotate(-3deg); }
+  80% { transform: translateX(4px) rotate(2deg); }
+}
+
+@keyframes coinBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(260deg);
+  }
+}
+
+.anim-float-robot {
+  animation: floatRobot 3.2s ease-in-out infinite;
+}
+
+.anim-float-shadow {
+  animation: floatShadow 4.5s ease-in-out infinite;
+}
+
+.anim-blink {
+  transform-origin: center;
+  animation: breatheEyes 4.2s ease-in-out infinite;
+}
+
+.anim-boy-idle {
+  animation: boyIdle 2.8s ease-in-out infinite;
+}
+
+.anim-boy-walk-in {
+  animation: boyWalkIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-boy-pop {
+  animation: boyPop 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-screen-enter {
+  animation: screenEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-star-pop {
+  opacity: 0;
+  animation: starPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-score-float {
+  animation: scoreFloat 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-shadow-eyes {
+  animation: shadowPulseEyes 4.2s ease-in-out infinite;
+}
+
+.anim-wave-arm {
+  transform-origin: 95% 50%;
+  animation: waveArm 2.1s ease-in-out infinite;
+}
+
+.anim-robot-shake {
+  animation: robotShake 0.45s ease-in-out;
+}
+
+.anim-coin-burst {
+  animation: coinBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float-robot,
+  .anim-float-shadow,
+  .anim-blink,
+  .anim-boy-idle,
+  .anim-shadow-eyes,
+  .anim-wave-arm {
+    animation: none;
+  }
+}
+
+button:focus-visible {
+  outline: 3px solid #efd574;
+  outline-offset: 2px;
+}
+
+/* 3D perspective door hinge for Challenge 3 */
+.door-stage {
+  perspective: 900px;
+}
+
+.door-leaf {
+  transform-origin: left center;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  backface-visibility: hidden;
+}
+
+.door-leaf.is-open {
+  transform: rotateY(-76deg);
+}
+
+.door-leaf.is-open-wrong {
+  transform: rotateY(-62deg);
+}
