@@ -16,7 +16,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm install --legacy-peer-deps
-      - run: npm install @capacitor/core @capacitor/cli @capacitor/android
+      - run: npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
       - run: npm run build
       - run: npx cap init "The Last Logic" com.momal.thelastlogic --web-dir=dist
       - run: npx cap add android
